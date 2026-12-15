@@ -69,16 +69,6 @@ export function getEditableAuthor(post?: SitePost | null) {
   )
 }
 
-export function getEditableDate(post?: SitePost | null) {
-  const raw = post?.publishedAt || post?.createdAt || post?.updatedAt || ''
-  if (!raw) return 'Recently added'
-  try {
-    return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(raw))
-  } catch {
-    return 'Recently added'
-  }
-}
-
 export function postHref(task: TaskKey, post: SitePost, route = `/${task}`) {
   return `${route}/${post.slug}`
 }
@@ -100,7 +90,6 @@ function MetaLine({ post, prefix }: { post: SitePost; prefix?: string }) {
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--slot4-muted-text)]">
       {prefix ? <span className="text-[var(--slot4-accent)]">{prefix}</span> : null}
       <span>{getEditableCategory(post)}</span>
-      <span>{getEditableDate(post)}</span>
     </div>
   )
 }
